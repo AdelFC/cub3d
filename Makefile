@@ -10,17 +10,23 @@ MLX_DIR = lib/mlx_lib
 
 SRC_DIR = src
 OBJ_DIR = obj
-INCS = -I includes
-MLX_FLAGS = -Lmlx -lmlx -L/usr/X11/lib -lXext -lX11
+INCS = -I includes -I $(MLX_DIR)
+MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
-PARSER_DIR = $(SRC_DIR)/parsing
+PARSING_DIR = $(SRC_DIR)/parsing
+GAME_DIR = $(SRC_DIR)/game
 UTILS_DIR = $(SRC_DIR)/utils
 
 SRC_FILES = cub3d.c
-UTILS_FILES = 
+PARSING_FILES = parsing.c parse_maps.c parse_params.c \
+		parsing_utils.c parse_check_maps.c parse_closed_maps.c
+GAME_FILES =
+UTILS_FILES =
 
 SRC = $(addprefix $(SRC_DIR)/, $(SRC_FILES)) \
-	   $(addprefix $(UTILS_DIR)/, $(UTILS_FILES))
+	$(addprefix $(PARSING_DIR)/, $(PARSING_FILES)) \
+	$(addprefix $(GAME_DIR)/, $(GAME_FILES)) \
+	$(addprefix $(UTILS_DIR)/, $(UTILS_FILES))
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(patsubst %.c, %.o, $(subst $(SRC_DIR)/,,$(SRC))))
 
@@ -28,7 +34,7 @@ LIBS = -L$(FT_PRINTF_DIR) -lftprintf \
        -L$(FT_PRINTF_ERROR_DIR) -lftprintferror \
        -L$(GNL_DIR) -lftgnl \
        -L$(LIBFT_DIR) -lft \
-	   -L$(MLX_DIR) -lmlx
+	   -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
 GREEN = \033[0;92m
 BLUE = \033[0;94m
@@ -38,7 +44,7 @@ YELLOW = \033[0;93m
 all: $(FT_PRINTF_DIR)/libftprintf.a $(FT_PRINTF_ERROR_DIR)/libftprintferror.a $(GNL_DIR)/libgnl.a $(MLX_DIR)/libmlx.a $(LIBFT_DIR)/libft.a $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CC) $(CFLAGS) $(OBJS) $(LIBS) $(CLIBS) -o $(NAME)
+	@$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
 	@echo "$(GREEN) Compilation of $(NAME) completed!$(BLUE)"
 
 $(FT_PRINTF_DIR)/libftprintf.a:
