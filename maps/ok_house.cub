@@ -1,7 +1,7 @@
-NO ./textures/w3d/house1.xpm
-SO ./textures/w3d/house1.xpm
-WE ./textures/w3d/house1.xpm
-EA ./textures/w3d/house1.xpm
+NO assets/N.xpm
+SO assets/S.xpm
+WE assets/W.xpm
+EA assets/E.xpm
 C 18, 0, 0
 F 81, 60, 28
 

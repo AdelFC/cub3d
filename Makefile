@@ -20,7 +20,7 @@ UTILS_DIR = $(SRC_DIR)/utils
 SRC_FILES = cub3d.c
 PARSING_FILES = parsing.c parse_maps.c parse_params.c \
 		parsing_utils.c parse_check_maps.c parse_closed_maps.c
-GAME_FILES =
+GAME_FILES = init_mlx.c render.c hooks.c exit.c
 UTILS_FILES =
 
 SRC = $(addprefix $(SRC_DIR)/, $(SRC_FILES)) \

@@ -1,7 +1,7 @@
-NO./textures/xterm-linux.xpm
-SO ./textures/xterm-linux.xpm
-WE ./textures/xterm-linux.xpm
-EA ./textures/xterm-linux.xpm
+NOassets/N.xpm
+SO assets/S.xpm
+WE assets/W.xpm
+EA assets/E.xpm
 F 220,100,0
 C 225,30,0
 

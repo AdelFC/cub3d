@@ -1,7 +1,7 @@
-NO ./textures/w3d/basement.xpm
-SO ./textures/w3d/basement.xpm
-WE ./textures/w3d/basement.xpm
-EA ./textures/w3d/basement.xpm
+NO assets/N.xpm
+SO assets/S.xpm
+WE assets/W.xpm
+EA assets/E.xpm
 C 20,  20   , 20
 F 60,  60   , 60
 

@@ -1,7 +1,7 @@
-NO ./textures/w3d/bricks0.xpm
-SO ./textures/w3d/bricks1.xpm
-WE ./textures/w3d/bricks2.xpm
-EA ./textures/w3d/bricks3.xpm
+NO assets/N.xpm
+SO assets/S.xpm
+WE assets/W.xpm
+EA assets/E.xpm
 C 0,  0   , 0
 F 81, 60, 28
 

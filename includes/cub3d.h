@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 01:57:02 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/25 23:31:18 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,42 +38,63 @@
 # define LEFT 65361
 # define RIGHT 65363
 
+# define ESC 65307
+
+# define WIN_WIDTH 800
+# define WIN_HEIGHT 600
+
 # define SUCCESS 0
 # define ERROR -1
 
 /*===== ERRORS =====*/
 
-#define ERR_ARG_COUNT "Error: params: Invalid number of arguments\nUsage: ./cub3d <mapfile.cub>\n"
-#define ERR_EXTENSION "Error: params: File must have .cub extension\n"
-#define ERR_OPEN_FILE "Error: params: Cannot open file\n"
-#define ERR_EMPTY_FILE "Error: params: File is empty\n"
-#define ERR_OPEN_FILE_2ND "Error: params: Cannot open file (2nd pass)\n"
-#define ERR_ALLOC "Error: params: Memory allocation failed\n"
-#define ERR_EMPTY_LINE_MAP "Error: maps: Empty line in map\n"
-#define ERR_DUPLICATE_TEXTURE "Error: params: Duplicate texture\n"
-#define ERR_INVALID_COLOR_FORMAT "Error: params: Invalid color format\n"
-#define ERR_COLOR_OUT_OF_RANGE "Error: params: Color out of range\n"
-#define ERR_INVALID_PARAM_LINE "Error: params: Invalid parameter line: %s\n"
-#define ERR_MISSING_PARAMS "Error: params: Missing parameters\n"
-#define ERR_MAP_NOT_CLOSED "Error: maps: Map is not closed\n"
-#define ERR_NO_SPAWN "Error: maps: No spawn point found\n"
-#define ERR_ALLOC_MAP "Error: maps: Memory allocation failed for map\n"
-#define ERR_INVALID_PLAYER_COUNT "Error: maps: Invalid number of players\n"
-#define ERR_INVALID_MAP_CHAR "Error: maps: Invalid character in map\n"
+# define ERR_ARG_COUNT "Error: params: Invalid number of arguments\nERR_ARG_USAGE"
+# define ERR_ARG_USAGE "Usage: ./cub3d <mapfile.cub>\n"
+# define ERR_EXTENSION "Error: params: File must have .cub extension\n"
+# define ERR_OPEN_FILE "Error: params: Cannot open file\n"
+# define ERR_EMPTY_FILE "Error: params: File is empty\n"
+# define ERR_OPEN_FILE_2ND "Error: params: Cannot open file (2nd pass)\n"
+# define ERR_ALLOC "Error: params: Memory allocation\n"
+# define ERR_EMPTY_LINE_MAP "Error: maps: Empty line in map\n"
+# define ERR_DUPLICATE_TEXTURE "Error: params: Duplicate texture\n"
+# define ERR_INVALID_COLOR_FORMAT "Error: params: Invalid color format\n"
+# define ERR_COLOR_OUT_OF_RANGE "Error: params: Color out of range\n"
+# define ERR_INVALID_PARAM_LINE "Error: params: Invalid parameter line: %s\n"
+# define ERR_MISSING_PARAMS "Error: params: Missing parameters\n"
+# define ERR_MAP_NOT_CLOSED "Error: maps: Map is not closed\n"
+# define ERR_NO_SPAWN "Error: maps: No spawn point found\n"
+# define ERR_ALLOC_MAP "Error: maps: Memory allocation\n"
+# define ERR_INVALID_PLAYER_COUNT "Error: maps: Invalid number of players\n"
+# define ERR_INVALID_MAP_CHAR "Error: maps: Invalid character in map\n"
+# define ERR_MLX_INIT "Error: mlx: Failed to init MLX\n"
+# define ERR_MLX_WINDOW "Error: mlx: Failed to create window\n"
+# define ERR_MLX_IMAGE "Error: mlx: Failed to create image\n"
+# define ERR_TEXTURE_NO "Error: mlx: Failed to load NO texture\n"
+# define ERR_TEXTURE_SO "Error: mlx: Failed to load SO texture\n"
+# define ERR_TEXTURE_WE "Error: mlx: Failed to load WE texture\n"
+# define ERR_TEXTURE_EA "Error: mlx: Failed to load EA texture\n"
 
 /*===== STRUC =====*/
 
 typedef struct s_player
 {
-    // add variables de x y et angles pour raycasting
-    bool key_up;
-    bool key_down;
-    bool key_left;
-    bool key_right;
-
-    bool left_rotate;
-    bool right_rotate;
-}   t_player;
+	/* Position */
+	double	x;
+	double	y;
+	/* Direction */
+	double	dir_x;
+	double	dir_y;
+	/* Plan de la caméra */
+	double	plane_x;
+	double	plane_y;
+	/* Input states */
+	bool	key_up;
+	bool	key_down;
+	bool	key_left;
+	bool	key_right;
+	bool	left_rotate;
+	bool	right_rotate;
+}			t_player;
 
 typedef struct s_img
 {
@@ -86,16 +107,22 @@ typedef struct s_data
 {
 	void	*mlx;
 	void	*win;
+	t_img	*img;
+	t_img	*textures;
 	char	**map;
+	t_player	player;
 
-    char	*texture_no;
+	char	*texture_no;
 	char	*texture_so;
 	char	*texture_we;
 	char	*texture_ea;
 	int		color_floor;
 	int		color_ceiling;
+	t_img	texture_north;
+	t_img	texture_south;
+	t_img	texture_west;
+	t_img	texture_east;
 }			t_data;
-
 
 /*===== SRC =====*/
 
@@ -122,6 +149,24 @@ int			ft_check_map_closed(char **map, int start);
 
 /*parse_check_maps.c*/
 int			ft_check_map_chars(char **map, int start);
+
+/*===== GAME =====*/
+
+/*init_mlx.c*/
+int			ft_init_mlx(t_data *data);
+void		ft_clean_mlx(t_data *data);
+
+/*render.c*/
+int			ft_render_frame(t_data *data);
+
+/*hooks.c*/
+int			ft_handle_keypress(int keycode, t_data *data);
+int			ft_handle_keyrelease(int keycode, t_data *data);
+int			ft_close_game(t_data *data);
+void		ft_setup_hooks(t_data *data);
+
+/*clean_exit.c*/
+void		ft_clean_exit(t_data *data);
 
 /*===== UTILS =====*/
 

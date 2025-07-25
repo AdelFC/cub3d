@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:42:55 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/20 23:16:00 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/21 14:36:04 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ static char	**ft_read_lines(int fd, int n_lines)
 	char	**lines;
 	char	*line;
 	int		i;
+	int		len;
 
 	lines = malloc(sizeof(char *) * (n_lines + 1));
 	if (!lines)
@@ -54,6 +55,9 @@ static char	**ft_read_lines(int fd, int n_lines)
 	line = get_next_line(fd);
 	while (line && i < n_lines)
 	{
+		len = ft_strlen(line);
+		if (len > 0 && line[len - 1] == '\n')
+			line[len - 1] = '\0';
 		lines[i] = line;
 		i++;
 		line = get_next_line(fd);

@@ -1,7 +1,7 @@
-NO ./textures/xterm-linux.xpm
+NO assets/N.xpm
 SO ./maps/ok.cub
-WE ./textures/xterm-linux.xpm
-EA ./textures/xterm-linux.xpm
+WE assets/W.xpm
+EA assets/E.xpm
 F 220,100,0
 C 225,30,0
 

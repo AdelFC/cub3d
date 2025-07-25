@@ -1,7 +1,7 @@
-NO ./textures/w3d/kitchen1.xpm
-WE ./textures/w3d/kitchen0.xpm
-SO ./textures/w3d/kitchen1.xpm
-EA ./textures/w3d/kitchen0.xpm
+NO assets/N.xpm
+WE assets/W.xpm
+SO assets/S.xpm
+EA assets/E.xpm
 C 85, 85, 85
 F 81, 60, 28
 

@@ -1,9 +1,9 @@
-SO ./textures/xterm-linux.xpm
-   WE   ./textures/xterm-linux.xpm
+SO assets/S.xpm
+   WE   assets/W.xpm
 F 255,0,255
-NO ./textures/xterm-linux.xpm
+NO assets/N.xpm
    C    128,255,0
-EA ./textures/xterm-linux.xpm
+EA assets/E.xpm
 
 
         1111111111111111111111111
