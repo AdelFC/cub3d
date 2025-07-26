@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   init_mlx.c                                         :+:      :+:    :+:   */
+/*   init_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/21 14:02:53 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 15:19:33 by afodil-c         ###   ########.fr       */
+/*   Created: 2025/07/26 00:45:12 by afodil-c          #+#    #+#             */
+/*   Updated: 2025/07/26 17:13:58 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,25 +23,18 @@ static int	ft_load_texture(void *mlx, char *path, t_img *texture)
 
 static int	ft_load_all_textures(t_data *data)
 {
-	data->textures = malloc(sizeof(t_img) * 4);
-	if (!data->textures)
-		return (ft_printf_error(ERR_ALLOC), ERROR);
-	if (ft_load_texture(data->mlx, data->texture_no, &data->textures[0]) == ERROR)
+	if (ft_load_texture(data->mlx, data->texture_no,
+			&data->texture_north) == ERROR)
 		return (ft_printf_error(ERR_TEXTURE_NO), ERROR);
-	if (ft_load_texture(data->mlx, data->texture_so, &data->textures[1]) == ERROR)
+	if (ft_load_texture(data->mlx, data->texture_so,
+			&data->texture_south) == ERROR)
 		return (ft_printf_error(ERR_TEXTURE_SO), ERROR);
-	if (ft_load_texture(data->mlx, data->texture_we, &data->textures[2]) == ERROR)
+	if (ft_load_texture(data->mlx, data->texture_we,
+			&data->texture_west) == ERROR)
 		return (ft_printf_error(ERR_TEXTURE_WE), ERROR);
-	if (ft_load_texture(data->mlx, data->texture_ea, &data->textures[3]) == ERROR)
+	if (ft_load_texture(data->mlx, data->texture_ea,
+			&data->texture_east) == ERROR)
 		return (ft_printf_error(ERR_TEXTURE_EA), ERROR);
-	return (SUCCESS);
-}
-
-static int	ft_create_window(t_data *data)
-{
-	data->win = mlx_new_window(data->mlx, WIN_WIDTH, WIN_HEIGHT, "cub3D");
-	if (!data->win)
-		return (ft_printf_error(ERR_MLX_WINDOW), ERROR);
 	return (SUCCESS);
 }
 
@@ -53,16 +46,15 @@ static int	ft_create_image(t_data *data)
 	data->img->img = mlx_new_image(data->mlx, WIN_WIDTH, WIN_HEIGHT);
 	if (!data->img->img)
 		return (ft_printf_error(ERR_MLX_IMAGE), ERROR);
+	data->img->addr = mlx_get_data_addr(data->img->img, &data->img->bpp,
+			&data->img->line_len, &data->img->endian);
+	data->img->width = WIN_WIDTH;
+	data->img->height = WIN_HEIGHT;
 	return (SUCCESS);
 }
 
-int	ft_init_mlx(t_data *data)
+int	ft_init_game(t_data *data)
 {
-	data->mlx = mlx_init();
-	if (!data->mlx)
-		return (ft_printf_error(ERR_MLX_INIT), ERROR);
-	if (ft_create_window(data) == ERROR)
-		return (ERROR);
 	if (ft_load_all_textures(data) == ERROR)
 		return (ERROR);
 	if (ft_create_image(data) == ERROR)

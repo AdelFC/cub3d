@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:59:36 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 15:59:51 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/26 17:18:54 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,18 +41,16 @@ static void	ft_free_map(t_data *data)
 
 static void	ft_destroy_textures(t_data *data)
 {
-	int	i;
-
-	if (!data->textures || !data->mlx)
+	if (!data->mlx)
 		return ;
-	i = 0;
-	while (i < 4)
-	{
-		if (data->textures[i].img)
-			mlx_destroy_image(data->mlx, data->textures[i].img);
-		i++;
-	}
-	free(data->textures);
+	if (data->texture_north.img)
+		mlx_destroy_image(data->mlx, data->texture_north.img);
+	if (data->texture_south.img)
+		mlx_destroy_image(data->mlx, data->texture_south.img);
+	if (data->texture_west.img)
+		mlx_destroy_image(data->mlx, data->texture_west.img);
+	if (data->texture_east.img)
+		mlx_destroy_image(data->mlx, data->texture_east.img);
 }
 
 static void	ft_destroy_mlx(t_data *data)

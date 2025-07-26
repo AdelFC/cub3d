@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 20:28:27 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 01:54:54 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/26 17:13:47 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,5 +82,6 @@ int	ft_parse_map(t_data *data)
 		return (ERROR);
 	if (ft_check_map_closed(data->map, start) == ERROR)
 		return (ERROR);
+	ft_init_player_position(data, data->map, start);
 	return (SUCCESS);
 }

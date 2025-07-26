@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 20:29:11 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 01:59:12 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/26 17:12:21 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	ft_prefix(char *line, char *prefix)
 			return (ERROR);
 		i++;
 	}
-	if (line[i] == 32 || line[i] == '\t')
+	if (line[i] == 32 || line[i] == 9)
 		return (SUCCESS);
 	return (ERROR);
 }
@@ -77,36 +77,42 @@ static int	ft_parse_color_line(char *line, int *dest)
 	return (SUCCESS);
 }
 
+static int	ft_process_param_line(char **lines, int i, t_data *data)
+{
+	if (ft_prefix(lines[i], "NO") == SUCCESS)
+		return (ft_parse_texture_line(lines[i], &data->texture_no));
+	else if (ft_prefix(lines[i], "SO") == SUCCESS)
+		return (ft_parse_texture_line(lines[i], &data->texture_so));
+	else if (ft_prefix(lines[i], "WE") == SUCCESS)
+		return (ft_parse_texture_line(lines[i], &data->texture_we));
+	else if (ft_prefix(lines[i], "EA") == SUCCESS)
+		return (ft_parse_texture_line(lines[i], &data->texture_ea));
+	else if (ft_prefix(lines[i], "F") == SUCCESS)
+		return (ft_parse_color_line(lines[i], &data->color_floor));
+	else if (ft_prefix(lines[i], "C") == SUCCESS)
+		return (ft_parse_color_line(lines[i], &data->color_ceiling));
+	else
+		return (ft_printf_error(ERR_INVALID_PARAM_LINE, lines[i]), ERROR);
+}
+
 int	ft_parse_params(t_data *data)
 {
 	int		i;
 	int		count;
-	char	**lines;
 
-	lines = data->map;
 	i = 0;
 	count = 0;
-	while (lines[i] && count < 6)
+	while (data->map[i] && count < 6)
 	{
-		if (ft_is_line_empty(lines[i]) == SUCCESS)
+		if (ft_is_line_empty(data->map[i]) == SUCCESS)
 		{
 			i++;
-			continue;
+			continue ;
 		}
-		if (ft_prefix(lines[i], "NO") == SUCCESS)
-			count += (ft_parse_texture_line(lines[i], &data->texture_no) == SUCCESS);
-		else if (ft_prefix(lines[i], "SO") == SUCCESS)
-			count += (ft_parse_texture_line(lines[i], &data->texture_so) == SUCCESS);
-		else if (ft_prefix(lines[i], "WE") == SUCCESS)
-			count += (ft_parse_texture_line(lines[i], &data->texture_we) == SUCCESS);
-		else if (ft_prefix(lines[i], "EA") == SUCCESS)
-			count += (ft_parse_texture_line(lines[i], &data->texture_ea) == SUCCESS);
-		else if (ft_prefix(lines[i], "F") == SUCCESS)
-			count += (ft_parse_color_line(lines[i], &data->color_floor) == SUCCESS);
-		else if (ft_prefix(lines[i], "C") == SUCCESS)
-			count += (ft_parse_color_line(lines[i], &data->color_ceiling) == SUCCESS);
+		if (ft_process_param_line(data->map, i, data) == SUCCESS)
+			count++;
 		else
-			return (ft_printf_error(ERR_INVALID_PARAM_LINE, lines[i]), ERROR);
+			return (ERROR);
 		i++;
 	}
 	if (count < 6)

@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:58:57 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 16:06:41 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/26 01:00:14 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,34 +17,34 @@ int	ft_handle_keypress(int keycode, t_data *data)
 	if (keycode == ESC)
 		ft_close_game(data);
 	else if (keycode == W)
-		data->player.key_up = true;
+		data->player.key_up = 1;
 	else if (keycode == S)
-		data->player.key_down = true;
+		data->player.key_down = 1;
 	else if (keycode == A)
-		data->player.key_left = true;
+		data->player.key_left = 1;
 	else if (keycode == D)
-		data->player.key_right = true;
+		data->player.key_right = 1;
 	else if (keycode == LEFT)
-		data->player.left_rotate = true;
+		data->player.left_rotate = 1;
 	else if (keycode == RIGHT)
-		data->player.right_rotate = true;
+		data->player.right_rotate = 1;
 	return (SUCCESS);
 }
 
 int	ft_handle_keyrelease(int keycode, t_data *data)
 {
 	if (keycode == W)
-		data->player.key_up = false;
+		data->player.key_up = 0;
 	else if (keycode == S)
-		data->player.key_down = false;
+		data->player.key_down = 0;
 	else if (keycode == A)
-		data->player.key_left = false;
+		data->player.key_left = 0;
 	else if (keycode == D)
-		data->player.key_right = false;
+		data->player.key_right = 0;
 	else if (keycode == LEFT)
-		data->player.left_rotate = false;
+		data->player.left_rotate = 0;
 	else if (keycode == RIGHT)
-		data->player.right_rotate = false;
+		data->player.right_rotate = 0;
 	return (SUCCESS);
 }
 

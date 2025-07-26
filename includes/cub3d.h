@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/25 23:31:18 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/26 17:14:25 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,16 +78,11 @@
 
 typedef struct s_player
 {
-	/* Position */
 	double	x;
 	double	y;
-	/* Direction */
-	double	dir_x;
-	double	dir_y;
-	/* Plan de la caméra */
-	double	plane_x;
-	double	plane_y;
-	/* Input states */
+
+	double	angle;
+
 	bool	key_up;
 	bool	key_down;
 	bool	key_left;
@@ -101,34 +96,46 @@ typedef struct s_img
 	void	*img;
 	int		width;
 	int		height;
+	char	*addr;
+	int		bpp;
+	int		line_len;
+	int		endian;
 }			t_img;
 
 typedef struct s_data
 {
-	void	*mlx;
-	void	*win;
-	t_img	*img;
-	t_img	*textures;
-	char	**map;
+	void		*mlx;
+	void		*win;
+	t_img		*img;
+	char		**map;
 	t_player	player;
 
-	char	*texture_no;
-	char	*texture_so;
-	char	*texture_we;
-	char	*texture_ea;
-	int		color_floor;
-	int		color_ceiling;
-	t_img	texture_north;
-	t_img	texture_south;
-	t_img	texture_west;
-	t_img	texture_east;
-}			t_data;
+	char		*texture_no;
+	char		*texture_so;
+	char		*texture_we;
+	char		*texture_ea;
+	int			color_floor;
+	int			color_ceiling;
+	t_img		texture_north;
+	t_img		texture_south;
+	t_img		texture_west;
+	t_img		texture_east;
+}				t_data;
 
 /*===== SRC =====*/
 
 /*cub3d.c*/
 
 /*===== PARSING =====*/
+
+typedef struct s_map_check
+{
+	char	**dup;
+	int		h;
+	int		w;
+	int		y;
+	int		x;
+}			t_map_check;
 
 /*parsing.c*/
 int			ft_parse(int argc, char **argv, t_data *data);
@@ -138,6 +145,9 @@ int			ft_parse_map(t_data *data);
 
 /*parse_params.c*/
 int			ft_parse_params(t_data *data);
+
+/*parse_init_player.c*/
+void		ft_init_player_position(t_data *data, char **lines, int start);
 
 /*parsing_utils.c*/
 int			ft_is_line_empty(char *line);
@@ -152,12 +162,57 @@ int			ft_check_map_chars(char **map, int start);
 
 /*===== GAME =====*/
 
+/*===== GAME/INIT =====*/
+
 /*init_mlx.c*/
 int			ft_init_mlx(t_data *data);
-void		ft_clean_mlx(t_data *data);
+
+/*init_game.c*/
+int			ft_init_game(t_data *data);
+
+/*===== GAME/RENDER =====*/
+
+typedef struct s_map_info
+{
+	int	start;
+	int	width;
+	int	height;
+	int	tile_size;
+	int	offset_x;
+	int	offset_y;
+}		t_map_info;
+
+typedef struct s_draw_pos
+{
+	int	x;
+	int	y;
+	int	size;
+	int	color;
+}		t_draw_pos;
+
+
+typedef struct s_line
+{
+	int	dx;
+	int	dy;
+	int	sx;
+	int	sy;
+	int	err;
+}		t_line;
 
 /*render.c*/
 int			ft_render_frame(t_data *data);
+
+/*draw_map.c*/
+void		ft_draw_minimap(t_data *data);
+void		ft_draw_player(t_data *data);
+
+/*draw_utils.c*/
+void		ft_put_pixel(t_data *data, int x, int y, int color);
+void		ft_draw_square(t_data *data, int x, int y, int size, int color);
+void		ft_draw_line(t_data *data, int x0, int y0, int x1, int y1, int color);
+
+/*===== GAME/HOOKS =====*/
 
 /*hooks.c*/
 int			ft_handle_keypress(int keycode, t_data *data);
@@ -165,7 +220,9 @@ int			ft_handle_keyrelease(int keycode, t_data *data);
 int			ft_close_game(t_data *data);
 void		ft_setup_hooks(t_data *data);
 
-/*clean_exit.c*/
+/*===== GAME/UTILS =====*/
+
+/*exit.c*/
 void		ft_clean_exit(t_data *data);
 
 /*===== UTILS =====*/
