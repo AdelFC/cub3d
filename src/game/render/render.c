@@ -46,6 +46,10 @@ static void	ft_clear_image(t_data *data)
 
 int	ft_render_frame(t_data *data)
 {
+    t_player *player;
+
+    player = &data->player;
+    move_player(player);
 	ft_clear_image(data);
 	ft_draw_minimap(data);
 	ft_draw_player(data);

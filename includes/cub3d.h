@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/26 17:14:25 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/28 23:43:26 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,15 +40,17 @@
 
 # define ESC 65307
 
-# define WIN_WIDTH 800
-# define WIN_HEIGHT 600
+# define WIN_WIDTH 1920
+# define WIN_HEIGHT 1080
+
+# define PI 3.14159265359
 
 # define SUCCESS 0
 # define ERROR -1
 
 /*===== ERRORS =====*/
 
-# define ERR_ARG_COUNT "Error: params: Invalid number of arguments\nERR_ARG_USAGE"
+# define ERR_ARG_COUNT "Error: params: Wrong number of argument\nERR_ARG_USAGE"
 # define ERR_ARG_USAGE "Usage: ./cub3d <mapfile.cub>\n"
 # define ERR_EXTENSION "Error: params: File must have .cub extension\n"
 # define ERR_OPEN_FILE "Error: params: Cannot open file\n"
@@ -190,7 +192,6 @@ typedef struct s_draw_pos
 	int	color;
 }		t_draw_pos;
 
-
 typedef struct s_line
 {
 	int	dx;
@@ -204,6 +205,13 @@ typedef struct s_line
 int			ft_render_frame(t_data *data);
 
 /*draw_map.c*/
+int			ft_get_map_start(char **map);
+void		ft_get_map_dimensions(char **map, int start, t_map_info *info);
+void		ft_calculate_tile_size(t_map_info *info);
+int			ft_get_tile_color(char tile);
+void		ft_draw_map_tile(t_data *data, t_map_info *info, int i, int j);
+
+/*draw_map2.c*/
 void		ft_draw_minimap(t_data *data);
 void		ft_draw_player(t_data *data);
 
@@ -211,6 +219,10 @@ void		ft_draw_player(t_data *data);
 void		ft_put_pixel(t_data *data, int x, int y, int color);
 void		ft_draw_square(t_data *data, int x, int y, int size, int color);
 void		ft_draw_line(t_data *data, int x0, int y0, int x1, int y1, int color);
+
+/*movement.c*/
+void		move_player(t_player *player);
+void		rotate_player(t_player *player);
 
 /*===== GAME/HOOKS =====*/
 

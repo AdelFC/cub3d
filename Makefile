@@ -50,11 +50,13 @@ PARSING_FILES		= parsing.c \
 					  parse_init_player.c
 
 GAME_INIT_FILES		= init_mlx.c \
-					  init_game.c
+					  init_game.c 
 
 GAME_RENDER_FILES	= render.c \
 					  draw_map.c \
-					  draw_utils.c
+					  draw_map2.c \
+					  draw_utils.c \
+					  movement.c
 
 GAME_HOOKS_FILES	= hooks.c
 

@@ -15,13 +15,13 @@
 static void	ft_set_player_angle(t_data *data, char position)
 {
 	if (position == 'N')
-		data->player.angle = 3 * 3.14159265359 / 2;
+		data->player.angle = 3 * PI / 2;
 	else if (position == 'S')
-		data->player.angle = 3.14159265359 / 2;
+		data->player.angle = PI / 2;
 	else if (position == 'E')
 		data->player.angle = 0;
 	else if (position == 'W')
-		data->player.angle = 3.14159265359;
+		data->player.angle = PI;
 }
 
 void	ft_init_player_position(t_data *data, char **lines, int start)
