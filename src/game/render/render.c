@@ -6,21 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:57:09 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/26 17:16:25 by afodil-c         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "cub3d.h"
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   render.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/21 15:57:09 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/26 00:53:36 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/29 00:03:42 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +32,10 @@ static void	ft_clear_image(t_data *data)
 
 int	ft_render_frame(t_data *data)
 {
-    t_player *player;
-
-    player = &data->player;
-    move_player(player);
+	move_player(&data->player, data);
 	ft_clear_image(data);
 	ft_draw_minimap(data);
+	ft_cast_rays_2d(data);
 	ft_draw_player(data);
 	mlx_put_image_to_window(data->mlx, data->win, data->img->img, 0, 0);
 	return (SUCCESS);

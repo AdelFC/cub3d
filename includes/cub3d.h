@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/28 23:43:26 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/07/29 01:48:02 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@
 
 /*===== ERRORS =====*/
 
-# define ERR_ARG_COUNT "Error: params: Wrong number of argument\nERR_ARG_USAGE"
+# define ERR_ARG_COUNT "Error: params: Invalid number of argument\nERR_ARG_USAGE"
 # define ERR_ARG_USAGE "Usage: ./cub3d <mapfile.cub>\n"
 # define ERR_EXTENSION "Error: params: File must have .cub extension\n"
 # define ERR_OPEN_FILE "Error: params: Cannot open file\n"
@@ -201,6 +201,15 @@ typedef struct s_line
 	int	err;
 }		t_line;
 
+typedef struct s_ray
+{
+	double	x;
+	double	y;
+	double	cos_angle;
+	double	sin_angle;
+	double	step;
+}			t_ray;
+
 /*render.c*/
 int			ft_render_frame(t_data *data);
 
@@ -221,8 +230,11 @@ void		ft_draw_square(t_data *data, int x, int y, int size, int color);
 void		ft_draw_line(t_data *data, int x0, int y0, int x1, int y1, int color);
 
 /*movement.c*/
-void		move_player(t_player *player);
+void		move_player(t_player *player, t_data *data);
 void		rotate_player(t_player *player);
+
+/*raycasting.c*/
+void		ft_cast_rays_2d(t_data *data);
 
 /*===== GAME/HOOKS =====*/
 
