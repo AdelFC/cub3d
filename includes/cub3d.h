@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/07 18:03:47 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/08 00:36:22 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -215,6 +215,11 @@ typedef struct s_ray_hit
 	double	distance;
 	int		hit_side;
 	double	wall_x;
+	double	ray_dir_x;
+	double	ray_dir_y;
+	double	perp_dist;
+	double	px;
+	double	py;
 }			t_ray_hit;
 
 /*render.c*/

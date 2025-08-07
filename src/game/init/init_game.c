@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/26 00:45:12 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/26 17:13:58 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/07 23:18:38 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ static int	ft_load_texture(void *mlx, char *path, t_img *texture)
 			&texture->width, &texture->height);
 	if (!texture->img)
 		return (ERROR);
+	texture->addr = mlx_get_data_addr(texture->img, &texture->bpp,
+		&texture->line_len, &texture->endian);
 	return (SUCCESS);
 }
 
