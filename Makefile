@@ -57,7 +57,9 @@ GAME_RENDER_FILES	= render.c \
 					  draw_map2.c \
 					  draw_utils.c \
 					  movement.c \
-					  raycasting.c
+					  raycasting.c \
+					  raycasting_3d.c \
+					  draw_3d.c
 
 GAME_HOOKS_FILES	= hooks.c
 

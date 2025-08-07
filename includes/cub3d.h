@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/29 01:48:02 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/07 18:03:47 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -210,6 +210,13 @@ typedef struct s_ray
 	double	step;
 }			t_ray;
 
+typedef struct s_ray_hit
+{
+	double	distance;
+	int		hit_side;
+	double	wall_x;
+}			t_ray_hit;
+
 /*render.c*/
 int			ft_render_frame(t_data *data);
 
@@ -224,10 +231,14 @@ void		ft_draw_map_tile(t_data *data, t_map_info *info, int i, int j);
 void		ft_draw_minimap(t_data *data);
 void		ft_draw_player(t_data *data);
 
+/*draw_3d.c*/
+void		ft_render_3d_view(t_data *data);
+
 /*draw_utils.c*/
 void		ft_put_pixel(t_data *data, int x, int y, int color);
 void		ft_draw_square(t_data *data, int x, int y, int size, int color);
 void		ft_draw_line(t_data *data, int x0, int y0, int x1, int y1, int color);
+void		ft_draw_vertical_line(t_data *data, int x, int y_start, int y_end, int color);
 
 /*movement.c*/
 void		move_player(t_player *player, t_data *data);
@@ -235,6 +246,7 @@ void		rotate_player(t_player *player);
 
 /*raycasting.c*/
 void		ft_cast_rays_2d(t_data *data);
+t_ray_hit	*ft_cast_all_rays(t_data *data);
 
 /*===== GAME/HOOKS =====*/
 

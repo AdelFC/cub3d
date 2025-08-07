@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/26 00:52:18 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/26 17:31:14 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/07 22:25:46 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,15 +55,15 @@ static void	ft_init_line_params(t_line *line, int x0, int y0, int x1, int y1)
 
 static void	ft_update_line_pos(t_line *line, int *x0, int *y0)
 {
-	int	e2;
+	int	l;
 
-	e2 = 2 * line->err;
-	if (e2 > -(line->dy))
+	l = 2 * line->err;
+	if (l > -(line->dy))
 	{
 		line->err -= line->dy;
 		*x0 += line->sx;
 	}
-	if (e2 < line->dx)
+	if (l < line->dx)
 	{
 		line->err += line->dx;
 		*y0 += line->sy;
@@ -81,4 +81,22 @@ void	ft_draw_line(t_data *data, int x0, int y0, int x1, int y1, int color)
 		ft_update_line_pos(&line, &x0, &y0);
 	}
 	ft_put_pixel(data, x0, y0, color);
+}
+
+void	ft_draw_vertical_line(t_data *data, int x, int y_start, int y_end, int color)
+{
+	int	y;
+
+	if (x < 0 || x >= WIN_WIDTH)
+		return;
+	if (y_start < 0)
+		y_start = 0;
+	if (y_end >= WIN_HEIGHT)
+		y_end = WIN_HEIGHT - 1;
+	y = y_start;
+	while (y <= y_end)
+	{
+		ft_put_pixel(data, x, y, color);
+		y++;
+	}
 }
