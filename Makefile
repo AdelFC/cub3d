@@ -7,7 +7,7 @@ YELLOW		= \033[0;93m
 # ================================ COMPILER ================================== #
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror -g
-NAME		= cub3d
+NAME		= cub3D
 
 # ================================ LIBRARIES ================================= #
 FT_PRINTF_DIR		= lib/ftprintf
@@ -47,6 +47,7 @@ PARSING_FILES		= parsing.c \
 					  parsing_utils.c \
 					  parse_check_maps.c \
 					  parse_closed_maps.c \
+					  parse_closed_maps2.c \
 					  parse_init_player.c
 
 GAME_INIT_FILES		= init_mlx.c \
@@ -59,7 +60,9 @@ GAME_RENDER_FILES	= render.c \
 					  movement.c \
 					  raycasting.c \
 					  raycasting_3d.c \
-					  draw_3d.c
+					  raycasting_3d_utils.c \
+					  draw_3d.c \
+					  draw_3d_utils.c
 
 GAME_HOOKS_FILES	= hooks.c
 

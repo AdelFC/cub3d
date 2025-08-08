@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 23:36:19 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/28 23:43:27 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/08 18:45:16 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,6 @@ void	ft_draw_map_tile(t_data *data, t_map_info *info, int i, int j)
 		pos.x = j * info->tile_size + info->offset_x;
 		pos.y = (i - info->start) * info->tile_size + info->offset_y;
 		pos.size = info->tile_size - 1;
-		ft_draw_square(data, pos.x, pos.y, pos.size, pos.color);
+		ft_draw_square(data, pos);
 	}
 }

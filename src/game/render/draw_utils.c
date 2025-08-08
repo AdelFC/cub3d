@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/26 00:52:18 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/07 22:25:46 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/08 18:31:45 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,37 +18,38 @@ void	ft_put_pixel(t_data *data, int x, int y, int color)
 
 	if (x < 0 || x >= WIN_WIDTH || y < 0 || y >= WIN_HEIGHT)
 		return ;
-	dst = data->img->addr + (y * data->img->line_len + x * (data->img->bpp / 8));
+	dst = data->img->addr + (y * data->img->line_len + x * (data->img->bpp
+				/ 8));
 	*(unsigned int *)dst = color;
 }
 
-void	ft_draw_square(t_data *data, int x, int y, int size, int color)
+void	ft_draw_square(t_data *data, t_draw_pos pos)
 {
 	int	i;
 	int	j;
 
 	i = 0;
-	while (i < size)
+	while (i < pos.size)
 	{
 		j = 0;
-		while (j < size)
+		while (j < pos.size)
 		{
-			ft_put_pixel(data, x + j, y + i, color);
+			ft_put_pixel(data, pos.x + j, pos.y + i, pos.color);
 			j++;
 		}
 		i++;
 	}
 }
 
-static void	ft_init_line_params(t_line *line, int x0, int y0, int x1, int y1)
+static void	ft_init_line_params(t_line *line, t_draw_pos start, t_draw_pos end)
 {
-	line->dx = abs(x1 - x0);
-	line->dy = abs(y1 - y0);
+	line->dx = abs(end.x - start.x);
+	line->dy = abs(end.y - start.y);
 	line->sx = 1;
 	line->sy = 1;
-	if (x0 > x1)
+	if (start.x > end.x)
 		line->sx = -1;
-	if (y0 > y1)
+	if (start.y > end.y)
 		line->sy = -1;
 	line->err = line->dx - line->dy;
 }
@@ -70,33 +71,15 @@ static void	ft_update_line_pos(t_line *line, int *x0, int *y0)
 	}
 }
 
-void	ft_draw_line(t_data *data, int x0, int y0, int x1, int y1, int color)
+void	ft_draw_line(t_data *data, t_draw_pos start, t_draw_pos end)
 {
 	t_line	line;
 
-	ft_init_line_params(&line, x0, y0, x1, y1);
-	while (x0 != x1 || y0 != y1)
+	ft_init_line_params(&line, start, end);
+	while (start.x != end.x || start.y != end.y)
 	{
-		ft_put_pixel(data, x0, y0, color);
-		ft_update_line_pos(&line, &x0, &y0);
+		ft_put_pixel(data, start.x, start.y, start.color);
+		ft_update_line_pos(&line, &start.x, &start.y);
 	}
-	ft_put_pixel(data, x0, y0, color);
-}
-
-void	ft_draw_vertical_line(t_data *data, int x, int y_start, int y_end, int color)
-{
-	int	y;
-
-	if (x < 0 || x >= WIN_WIDTH)
-		return;
-	if (y_start < 0)
-		y_start = 0;
-	if (y_end >= WIN_HEIGHT)
-		y_end = WIN_HEIGHT - 1;
-	y = y_start;
-	while (y <= y_end)
-	{
-		ft_put_pixel(data, x, y, color);
-		y++;
-	}
+	ft_put_pixel(data, start.x, start.y, start.color);
 }

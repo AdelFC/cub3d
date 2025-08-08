@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:42:55 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 14:36:04 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/08 18:38:02 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,29 +66,36 @@ static char	**ft_read_lines(int fd, int n_lines)
 	return (lines);
 }
 
-int	ft_parse(int argc, char **argv, t_data *data)
+static int	ft_open_and_read(char *filename, t_data *data)
 {
-	int		fd;
-	int		n_lines;
+	int	fd;
+	int	n_lines;
 
-	if (argc != 2)
-		return (ft_printf_error(ERR_ARG_COUNT), ERROR);
-	if (ft_check_extension(argv[1]) == ERROR)
-		return (ft_printf_error(ERR_EXTENSION), ERROR);
-	fd = open(argv[1], O_RDONLY);
+	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 		return (ft_printf_error(ERR_OPEN_FILE), ERROR);
 	n_lines = ft_count_lines(fd);
 	close(fd);
 	if (n_lines == 0)
 		return (ft_printf_error(ERR_EMPTY_FILE), ERROR);
-	fd = open(argv[1], O_RDONLY);
+	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 		return (ft_printf_error(ERR_OPEN_FILE_2ND), ERROR);
 	data->map = ft_read_lines(fd, n_lines);
 	close(fd);
 	if (!data->map)
 		return (ft_printf_error(ERR_ALLOC), ERROR);
+	return (SUCCESS);
+}
+
+int	ft_parse(int argc, char **argv, t_data *data)
+{
+	if (argc != 2)
+		return (ft_printf_error(ERR_ARG_COUNT), ERROR);
+	if (ft_check_extension(argv[1]) == ERROR)
+		return (ft_printf_error(ERR_EXTENSION), ERROR);
+	if (ft_open_and_read(argv[1], data) == ERROR)
+		return (ERROR);
 	if (ft_parse_params(data) == ERROR)
 		return (ERROR);
 	if (ft_parse_map(data) == ERROR)

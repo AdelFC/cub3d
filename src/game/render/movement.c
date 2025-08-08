@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/28 14:42:14 by lde-guil          #+#    #+#             */
-/*   Updated: 2025/07/29 01:26:07 by afodil-c         ###   ########.fr       */
+/*   Created: 2025/08/08 18:32:49 by afodil-c          #+#    #+#             */
+/*   Updated: 2025/08/08 18:33:06 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ static int	ft_can_move(t_data *data, double new_x, double new_y)
 	ft_get_map_dimensions(data->map, map_start, &info);
 	grid_x = (int)(new_x);
 	grid_y = (int)(new_y);
-	if (grid_x < 0 || grid_y < 0 || grid_x >= info.width || grid_y >= info.height)
+	if (grid_x < 0 || grid_y < 0 || grid_x >= info.width
+		|| grid_y >= info.height)
 		return (ERROR);
 	if (data->map[map_start + grid_y][grid_x] == '1')
 		return (ERROR);
@@ -40,15 +41,13 @@ static int	ft_can_move(t_data *data, double new_x, double new_y)
 	return (SUCCESS);
 }
 
-void	move_player(t_player *player, t_data *data)
+static void	move_forward_backward(t_player *player, t_data *data, double speed)
 {
-	double	speed;
 	double	cos_angle;
 	double	sin_angle;
 	double	new_x;
 	double	new_y;
 
-	speed = 0.1;
 	cos_angle = cos(player->angle);
 	sin_angle = sin(player->angle);
 	if (player->key_up)
@@ -71,6 +70,17 @@ void	move_player(t_player *player, t_data *data)
 			player->y = new_y;
 		}
 	}
+}
+
+static void	move_strafe(t_player *player, t_data *data, double speed)
+{
+	double	cos_angle;
+	double	sin_angle;
+	double	new_x;
+	double	new_y;
+
+	cos_angle = cos(player->angle);
+	sin_angle = sin(player->angle);
 	if (player->key_left)
 	{
 		new_x = player->x + sin_angle * speed;
@@ -91,6 +101,15 @@ void	move_player(t_player *player, t_data *data)
 			player->y = new_y;
 		}
 	}
+}
+
+void	move_player(t_player *player, t_data *data)
+{
+	double	speed;
+
+	speed = 0.1;
+	move_forward_backward(player, data, speed);
+	move_strafe(player, data, speed);
 	rotate_player(player);
 }
 
