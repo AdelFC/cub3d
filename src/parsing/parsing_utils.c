@@ -6,50 +6,65 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 20:29:27 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/26 17:12:14 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/09 17:40:05 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/**
+ * ft_is_line_empty - Check if line contains only whitespace
+ *
+ * Returns SUCCESS if line contains only spaces, tabs, or newlines
+ */
 int	ft_is_line_empty(char *line)
 {
-	int	i;
+	int	char_index;
 
 	if (!line)
 		return (ERROR);
-	i = 0;
-	while (line[i] == 32 || line[i] == 9 || line[i] == 10)
-		i++;
-	if (line[i] == '\0')
+	char_index = 0;
+	while (line[char_index] == 32 || line[char_index] == 9 || line[char_index] == 10)
+		char_index++;
+	if (line[char_index] == '\0')
 		return (SUCCESS);
 	return (ERROR);
 }
 
-void	ft_free_tab(char **tab)
+/**
+ * ft_free_tab - Free null-terminated string array
+ *
+ * Frees each string in array then frees array itself
+ */
+void	ft_free_tab(char **string_array)
 {
-	int	i;
+	int	string_index;
 
-	if (!tab)
+	if (!string_array)
 		return ;
-	i = 0;
-	while (tab[i])
+	string_index = 0;
+	while (string_array[string_index])
 	{
-		free(tab[i]);
-		i++;
+		free(string_array[string_index]);
+		string_index++;
 	}
-	free(tab);
+	free(string_array);
 }
 
-void	ft_free_rect_map(char **map, int height)
+/**
+ * ft_free_rect_map - Free rectangular map with known height
+ *
+ * Frees map array when height is known, used for rectangular maps
+ */
+void	ft_free_rect_map(char **map, int map_height)
 {
-	int	i;
+	int	row_index;
 
-	i = 0;
-	while (i < height)
+	row_index = 0;
+	while (row_index < map_height)
 	{
-		free(map[i]);
-		i++;
+		free(map[row_index]);
+		row_index++;
 	}
 	free(map);
 }

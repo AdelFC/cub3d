@@ -6,12 +6,15 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/28 23:36:19 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 18:45:16 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 01:05:17 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/**
+ * ft_get_map_start - Find start line of map in file
+ */
 int	ft_get_map_start(char **map)
 {
 	int	count;
@@ -30,6 +33,9 @@ int	ft_get_map_start(char **map)
 	return (i);
 }
 
+/**
+ * ft_get_map_dimensions - Calculate map width and height
+ */
 void	ft_get_map_dimensions(char **map, int start, t_map_info *info)
 {
 	int	i;
@@ -50,20 +56,26 @@ void	ft_get_map_dimensions(char **map, int start, t_map_info *info)
 	}
 }
 
+/**
+ * ft_calculate_tile_size - Calculate optimal tile size for screen
+ */
 void	ft_calculate_tile_size(t_map_info *info)
 {
 	int	tile_w;
 	int	tile_h;
 
-	tile_w = WIN_WIDTH / info->width;
-	tile_h = WIN_HEIGHT / info->height;
+	tile_w = WINDOW_WIDTH / info->width;
+	tile_h = WINDOW_HEIGHT / info->height;
 	info->tile_size = tile_w;
 	if (tile_h < tile_w)
 		info->tile_size = tile_h;
-	info->offset_x = (WIN_WIDTH - (info->width * info->tile_size)) / 2;
-	info->offset_y = (WIN_HEIGHT - (info->height * info->tile_size)) / 2;
+	info->offset_x = (WINDOW_WIDTH - (info->width * info->tile_size)) / 2;
+	info->offset_y = (WINDOW_HEIGHT - (info->height * info->tile_size)) / 2;
 }
 
+/**
+ * ft_get_tile_color - Get color for map tile type
+ */
 int	ft_get_tile_color(char tile)
 {
 	if (tile == '1')
@@ -74,6 +86,9 @@ int	ft_get_tile_color(char tile)
 	return (0x000000);
 }
 
+/**
+ * ft_draw_map_tile - Draw single map tile
+ */
 void	ft_draw_map_tile(t_data *data, t_map_info *info, int i, int j)
 {
 	t_draw_pos	pos;

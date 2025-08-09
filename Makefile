@@ -25,7 +25,6 @@ GAME_INIT_DIR		= $(GAME_DIR)/init
 GAME_RENDER_DIR		= $(GAME_DIR)/render
 GAME_HOOKS_DIR		= $(GAME_DIR)/hooks
 GAME_UTILS_DIR		= $(GAME_DIR)/utils
-UTILS_DIR			= $(SRC_DIR)/utils
 
 # =============================== INCLUDES =============================== #
 INCS		= -I includes -I $(MLX_DIR)
@@ -55,9 +54,11 @@ GAME_INIT_FILES		= init_mlx.c \
 
 GAME_RENDER_FILES	= render.c \
 					  draw_map.c \
-					  draw_map2.c \
+					  draw_minimap.c \
+					  draw_minimap2.c \
 					  draw_utils.c \
 					  movement.c \
+					  movement2.c \
 					  raycasting.c \
 					  raycasting_3d.c \
 					  raycasting_3d_utils.c \
@@ -66,9 +67,8 @@ GAME_RENDER_FILES	= render.c \
 
 GAME_HOOKS_FILES	= hooks.c
 
-GAME_UTILS_FILES	= exit.c
-
-UTILS_FILES			=
+GAME_UTILS_FILES	= exit.c \
+					  render_helpers.c
 
 # ================================= FILE PATHS =============================== #
 SRC					= $(addprefix $(SRC_DIR)/, $(SRC_FILES)) \
@@ -77,8 +77,7 @@ SRC					= $(addprefix $(SRC_DIR)/, $(SRC_FILES)) \
 					  $(addprefix $(GAME_RENDER_DIR)/, $(GAME_RENDER_FILES)) \
 					  $(addprefix $(GAME_HOOKS_DIR)/, $(GAME_HOOKS_FILES)) \
 					  $(addprefix $(GAME_UTILS_DIR)/, $(GAME_UTILS_FILES)) \
-					  $(addprefix $(GAME_DIR)/, $(GAME_FILES)) \
-					  $(addprefix $(UTILS_DIR)/, $(UTILS_FILES))
+					  $(addprefix $(GAME_DIR)/, $(GAME_FILES))
 
 OBJS				= $(addprefix $(OBJ_DIR)/, $(patsubst %.c, %.o, $(subst $(SRC_DIR)/,,$(SRC))))
 

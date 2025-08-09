@@ -6,23 +6,29 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/26 00:52:18 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 18:31:45 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 01:07:48 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/**
+ * ft_put_pixel - Draw single pixel on screen
+ */
 void	ft_put_pixel(t_data *data, int x, int y, int color)
 {
 	char	*dst;
 
-	if (x < 0 || x >= WIN_WIDTH || y < 0 || y >= WIN_HEIGHT)
+	if (x < 0 || x >= WINDOW_WIDTH || y < 0 || y >= WINDOW_HEIGHT)
 		return ;
 	dst = data->img->addr + (y * data->img->line_len + x * (data->img->bpp
 				/ 8));
 	*(unsigned int *)dst = color;
 }
 
+/**
+ * ft_draw_square - Draw filled square
+ */
 void	ft_draw_square(t_data *data, t_draw_pos pos)
 {
 	int	i;
@@ -71,6 +77,9 @@ static void	ft_update_line_pos(t_line *line, int *x0, int *y0)
 	}
 }
 
+/**
+ * ft_draw_line - Draw line between two points
+ */
 void	ft_draw_line(t_data *data, t_draw_pos start, t_draw_pos end)
 {
 	t_line	line;

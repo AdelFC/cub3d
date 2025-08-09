@@ -6,12 +6,15 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/26 00:45:12 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 18:34:42 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 01:00:48 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/**
+ * ft_load_texture - Load texture from XPM file
+ */
 static int	ft_load_texture(void *mlx, char *path, t_img *texture)
 {
 	texture->img = mlx_xpm_file_to_image(mlx, path,
@@ -23,6 +26,9 @@ static int	ft_load_texture(void *mlx, char *path, t_img *texture)
 	return (SUCCESS);
 }
 
+/**
+ * ft_load_all_textures - Load all wall textures
+ */
 static int	ft_load_all_textures(t_data *data)
 {
 	if (ft_load_texture(data->mlx, data->texture_no,
@@ -40,21 +46,29 @@ static int	ft_load_all_textures(t_data *data)
 	return (SUCCESS);
 }
 
+/**
+ * ft_create_image - Create main rendering image buffer
+ */
 static int	ft_create_image(t_data *data)
 {
 	data->img = malloc(sizeof(t_img));
 	if (!data->img)
 		return (ft_printf_error(ERR_ALLOC), ERROR);
-	data->img->img = mlx_new_image(data->mlx, WIN_WIDTH, WIN_HEIGHT);
+	data->img->img = mlx_new_image(data->mlx, WINDOW_WIDTH, WINDOW_HEIGHT);
 	if (!data->img->img)
 		return (ft_printf_error(ERR_MLX_IMAGE), ERROR);
 	data->img->addr = mlx_get_data_addr(data->img->img, &data->img->bpp,
 			&data->img->line_len, &data->img->endian);
-	data->img->width = WIN_WIDTH;
-	data->img->height = WIN_HEIGHT;
+	data->img->width = WINDOW_WIDTH;
+	data->img->height = WINDOW_HEIGHT;
 	return (SUCCESS);
 }
 
+/**
+ * ft_init_game - Initialize game resources
+ *
+ * Loads all textures and creates the main rendering image buffer
+ */
 int	ft_init_game(t_data *data)
 {
 	if (ft_load_all_textures(data) == ERROR)

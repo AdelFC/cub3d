@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:57:09 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/09 00:21:39 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/09 17:26:25 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,11 @@ static int	has_player_moved(t_data *data)
 	return (0);
 }
 
+/**
+ * ft_render_frame - Main rendering loop function
+ *
+ * Handles player movement, renders 3D view and minimap when needed
+ */
 int	ft_render_frame(t_data *data)
 {
 	move_player(&data->player, data);

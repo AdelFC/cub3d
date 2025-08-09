@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 18:45:13 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/09 17:51:03 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,32 +30,63 @@
 
 /*===== CONST =====*/
 
-# define W 119
-# define A 97
-# define S 115
-# define D 100
+/* ===== KEYS ===== */
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
+# define KEY_LEFT 65361
+# define KEY_RIGHT 65363
+# define KEY_ESC 65307
 
-# define LEFT 65361
-# define RIGHT 65363
+/* ===== WINDOW SETTINGS ===== */
+# define WINDOW_WIDTH 1920
+# define WINDOW_HEIGHT 1080
 
-# define ESC 65307
+/* ===== MINIMAP SETTINGS ===== */
+# define MINIMAP_SIZE 200
+# define MINIMAP_MARGIN 20
+# define MINIMAP_TILE_SIZE 10
+# define MINIMAP_VIEW_RANGE 10
+# define MINIMAP_CENTER_X 120
+# define MINIMAP_CENTER_Y 120
+# define MINIMAP_FOV_LENGTH 30
+# define MINIMAP_PLAYER_DIR_LENGTH 20
+# define MINIMAP_PLAYER_SIZE 8
 
-# define WIN_WIDTH 1920
-# define WIN_HEIGHT 1080
+/* ===== MINIMAP COLORS ===== */
+# define COLOR_MINIMAP_BG 0x1A1A1A
+# define COLOR_MINIMAP_BORDER 0x606060
+# define COLOR_MINIMAP_WALL 0x505050
+# define COLOR_MINIMAP_FLOOR 0x2A2A2A
+# define COLOR_MINIMAP_FOV 0x404040
+# define COLOR_PLAYER 0xFFFFFF
+# define COLOR_PLAYER_DIR 0xFF0000
 
+/* ===== SETTINGS ===== */
+# define PLAYER_SPEED 0.1
+# define ROTATION_SPEED 0.05
+# define COLLISION_MARGIN 0.2
+# define FOV_ANGLE (PI / 3)
+# define RAYCAST_STEP 0.005
+# define MAX_RAYCAST_STEPS 5000
+
+/* ===== MATHS ===== */
 # define PI 3.14159265359
 
-# define SUCCESS 0
-# define ERROR -1
-
+/* ===== WALLS ===== */
 # define WALL_NORTH 0
 # define WALL_SOUTH 1
 # define WALL_WEST 2
 # define WALL_EAST 3
 
+/* ===== EXCODES ===== */
+# define SUCCESS 0
+# define ERROR -1
+
 /*===== ERRORS =====*/
 
-# define ERR_ARG_COUNT "Error: params: Invalid number of argument\nERR_ARG_USAGE"
+# define ERR_ARG_COUNT "Error: params: Wrong number of argument\nERR_ARG_USAGE"
 # define ERR_ARG_USAGE "Usage: ./cub3d <mapfile.cub>\n"
 # define ERR_EXTENSION "Error: params: File must have .cub extension\n"
 # define ERR_OPEN_FILE "Error: params: Cannot open file\n"
@@ -259,6 +290,24 @@ typedef struct s_ray_hit
 	double		py;
 }				t_ray_hit;
 
+typedef struct s_minimap_tile
+{
+	int			x;
+	int			y;
+	int			color;
+}				t_minimap_tile;
+
+typedef struct s_minimap_info
+{
+	int			start;
+	int			view_range;
+	int			x;
+	int			y;
+	int			grid_x;
+	int			grid_y;
+	t_map_info	info;
+}				t_minimap_info;
+
 /*render.c*/
 int				ft_render_frame(t_data *data);
 
@@ -269,7 +318,13 @@ void			ft_calculate_tile_size(t_map_info *info);
 int				ft_get_tile_color(char tile);
 void			ft_draw_map_tile(t_data *data, t_map_info *info, int i, int j);
 
-/*draw_map2.c*/
+/* draw_minimap.c */
+void			ft_draw_minimap_background(t_data *data, int size, int margin);
+void			ft_draw_minimap_border(t_data *data, int size, int margin);
+void			ft_draw_minimap_tile(t_data *data, t_minimap_tile tile);
+int				ft_get_minimap_tile_color(char tile);
+
+/* draw_minimap2.c */
 void			ft_draw_minimap(t_data *data);
 void			ft_draw_player(t_data *data);
 
@@ -277,9 +332,9 @@ void			ft_draw_player(t_data *data);
 void			ft_render_3d_view(t_data *data);
 
 /*draw_3d_utils.c*/
-void			init_wall_info(t_wall_info *wall);
-void			calculate_wall_dimensions(t_wall_info *wall, double distance);
-void			draw_textured_line(t_data *data, int x, t_wall_info *wall);
+void			ft_init_wall_info(t_wall_info *wall);
+void			ft_calculate_wall_dimensions(t_wall_info *wall, double distance);
+void			ft_draw_textured_line(t_data *data, int x, t_wall_info *wall);
 
 /*raycasting.c*/
 void			ft_cast_rays_2d(t_data *data);
@@ -298,6 +353,8 @@ void			ft_draw_vertical_line(t_data *data, t_draw_pos pos);
 
 /*movement.c*/
 void			move_player(t_player *player, t_data *data);
+
+/* movement2.c */
 void			rotate_player(t_player *player);
 
 /*===== GAME/HOOKS =====*/
@@ -312,6 +369,13 @@ void			ft_setup_hooks(t_data *data);
 
 /*exit.c*/
 void			ft_clean_exit(t_data *data);
+
+/* render_helpers.c */
+double			ft_normalize_angle(double angle);
+double			ft_degrees_to_radians(double degrees);
+double			ft_radians_to_degrees(double radians);
+int				ft_clamp_int(int value, int min, int max);
+double			ft_distance_between_points(double x1, double y1, double x2, double y2);
 
 /*===== UTILS =====*/
 

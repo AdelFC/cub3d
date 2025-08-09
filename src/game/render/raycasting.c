@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 00:00:00 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 12:43:48 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/09 17:26:26 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,11 @@ static void	cast_ray(t_data *data, double angle)
 	}
 }
 
+/**
+ * ft_cast_rays_2d - Cast rays for 2D debugging view
+ *
+ * Renders multiple rays for 2D visualization of field of view
+ */
 void	ft_cast_rays_2d(t_data *data)
 {
 	double	angle;
