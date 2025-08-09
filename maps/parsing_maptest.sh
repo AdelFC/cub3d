@@ -33,7 +33,7 @@ test_maps()
 
 	echo -e $LYELLOW"Testing "$YELLOW"maps/tests/.cub"$NC
 	echo ""
-	$COMMAND map/tests/.cub
+	$COMMAND maps/tests/.cub
 	echo ""
 
 	for file in maps/tests/invalid*; do
@@ -50,6 +50,8 @@ test_maps()
 	done
 }
 
+# Change to project root directory
+cd "$(dirname "$0")/.."
 
 echo -e $RED"Welcome to the cub3d map tester!"$LRED
 echo -e 1- "Test with valgrind"
@@ -58,8 +60,8 @@ read -p "Please enter the option you would like to test (default: 1): " option
 echo -e $NC
 make re
 if [ "$option" == "2" ]; then
-	COMMAND="./cub3d"
+	COMMAND="./cub3D"
 else
-	COMMAND="valgrind ./cub3d"
+	COMMAND="valgrind ./cub3D"
 fi
 test_maps
