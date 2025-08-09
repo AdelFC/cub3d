@@ -6,35 +6,38 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:57:09 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 12:18:46 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/09 00:21:39 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	ft_clear_image(t_data *data)
+static int	has_player_moved(t_data *data)
 {
-	int	x;
-	int	y;
+	static double	last_x = -1;
+	static double	last_y = -1;
+	static double	last_angle = -1;
 
-	y = 0;
-	while (y < WIN_HEIGHT)
+	if (last_x != data->player.x || last_y != data->player.y
+		|| last_angle != data->player.angle)
 	{
-		x = 0;
-		while (x < WIN_WIDTH)
-		{
-			ft_put_pixel(data, x, y, 0x000000);
-			x++;
-		}
-		y++;
+		last_x = data->player.x;
+		last_y = data->player.y;
+		last_angle = data->player.angle;
+		return (1);
 	}
+	return (0);
 }
 
 int	ft_render_frame(t_data *data)
 {
 	move_player(&data->player, data);
-	ft_clear_image(data);
-	ft_render_3d_view(data);
-	mlx_put_image_to_window(data->mlx, data->win, data->img->img, 0, 0);
+	if (has_player_moved(data))
+	{
+		ft_render_3d_view(data);
+		ft_draw_minimap(data);
+		ft_draw_player(data);
+		mlx_put_image_to_window(data->mlx, data->win, data->img->img, 0, 0);
+	}
 	return (SUCCESS);
 }

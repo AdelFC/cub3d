@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 17:58:19 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 12:43:00 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/09 00:36:14 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,35 +34,35 @@ static int	is_wall_3d(double x, double y, t_data *data, t_map_info *info)
 
 static int	determine_wall_side(t_ray_calc *ray)
 {
-	double	frac_x;
-
-	frac_x = ray->x - (int)ray->x;
 	if ((int)ray->prev_x != (int)ray->x)
 	{
-		if (ray->prev_x < ray->x)
+		if (ray->dx > 0)
 			return (WALL_WEST);
 		else
 			return (WALL_EAST);
 	}
 	else if ((int)ray->prev_y != (int)ray->y)
 	{
-		if (ray->prev_y < ray->y)
+		if (ray->dy > 0)
 			return (WALL_NORTH);
 		else
 			return (WALL_SOUTH);
 	}
-	if (frac_x < 0.5)
-		return (WALL_EAST);
-	else
-		return (WALL_WEST);
+	return (WALL_NORTH);
 }
 
 static void	calculate_hit_info(t_ray_calc *ray, t_ray_hit *hit, t_data *data,
 		double angle)
 {
-	hit->distance = sqrt((ray->x - data->player.x) * (ray->x - data->player.x)
-			+ (ray->y - data->player.y) * (ray->y - data->player.y));
-	hit->distance = hit->distance * cos(angle - data->player.angle);
+	double	dx;
+	double	dy;
+	double	euclidean_dist;
+
+	dx = ray->x - data->player.x;
+	dy = ray->y - data->player.y;
+	euclidean_dist = sqrt(dx * dx + dy * dy);
+	hit->perp_dist = euclidean_dist * cos(angle - data->player.angle);
+	hit->distance = hit->perp_dist;
 	hit->hit_side = determine_wall_side(ray);
 	if (hit->hit_side == WALL_NORTH || hit->hit_side == WALL_SOUTH)
 	{
@@ -100,6 +100,7 @@ static void	cast_single_ray(t_data *data, double angle, t_ray_hit *hit,
 		steps++;
 	}
 	hit->distance = 100;
+	hit->perp_dist = 100;
 	hit->hit_side = WALL_NORTH;
 	hit->wall_x = 0;
 }

@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 12:31:15 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/08 12:31:38 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/09 00:33:58 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	init_ray_calc(t_ray_calc *ray, t_data *data, double angle)
 	ray->y = data->player.y;
 	ray->prev_x = ray->x;
 	ray->prev_y = ray->y;
-	step_size = 0.02;
+	step_size = 0.005;
 	ray->dx = cos(angle) * step_size;
 	ray->dy = sin(angle) * step_size;
 }
