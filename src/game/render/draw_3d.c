@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 22:42:06 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 01:04:40 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:29:21 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,10 +65,7 @@ static void	ft_draw_wall_column(t_data *data, int screen_x, t_ray_hit *ray)
 	ft_calculate_wall_dimensions(&wall, ray->distance);
 	wall.texture = ft_get_wall_texture(data, ray);
 	texture_column = (int)(ray->wall_x * wall.texture->width);
-	if (texture_column < 0)
-		texture_column = 0;
-	if (texture_column >= wall.texture->width)
-		texture_column = wall.texture->width - 1;
+	texture_column = ft_clamp_int(texture_column, 0, wall.texture->width - 1);
 	wall.tex_x = texture_column;
 	ft_draw_textured_line(data, screen_x, &wall);
 }

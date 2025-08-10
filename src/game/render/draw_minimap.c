@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 00:45:00 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 01:05:37 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:14:25 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ void	ft_draw_minimap_tile(t_data *data, t_minimap_tile tile)
 		{
 			px = MINIMAP_MARGIN + tile.x * MINIMAP_TILE_SIZE + j;
 			py = MINIMAP_MARGIN + tile.y * MINIMAP_TILE_SIZE + i;
-			if (px >= MINIMAP_MARGIN && px < MINIMAP_MARGIN + MINIMAP_SIZE 
+			if (px >= MINIMAP_MARGIN && px < MINIMAP_MARGIN + MINIMAP_SIZE
 				&& py >= MINIMAP_MARGIN && py < MINIMAP_MARGIN + MINIMAP_SIZE)
 				ft_put_pixel(data, px, py, tile.color);
 			j++;

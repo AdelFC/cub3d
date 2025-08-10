@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 17:01:00 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/09 17:01:19 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:29:15 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,6 @@ double	ft_normalize_angle(double angle)
 	return (angle);
 }
 
-double	ft_degrees_to_radians(double degrees)
-{
-	return (degrees * PI / 180.0);
-}
-
-double	ft_radians_to_degrees(double radians)
-{
-	return (radians * 180.0 / PI);
-}
-
 int	ft_clamp_int(int value, int min, int max)
 {
 	if (value < min)
@@ -40,7 +30,7 @@ int	ft_clamp_int(int value, int min, int max)
 	return (value);
 }
 
-double	ft_distance_between_points(double x1, double y1, double x2, double y2)
+double	ft_dist_btw_points(double x1, double y1, double x2, double y2)
 {
 	double	delta_x;
 	double	delta_y;

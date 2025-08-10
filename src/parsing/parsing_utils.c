@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 20:29:27 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/09 17:40:05 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:14:40 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ int	ft_is_line_empty(char *line)
 	if (!line)
 		return (ERROR);
 	char_index = 0;
-	while (line[char_index] == 32 || line[char_index] == 9 || line[char_index] == 10)
+	while (line[char_index] == 32 || line[char_index] == 9
+		|| line[char_index] == 10)
 		char_index++;
 	if (line[char_index] == '\0')
 		return (SUCCESS);

@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:42:55 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 01:06:56 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:15:11 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ static int	ft_open_and_read(char *filename, t_data *data)
 /**
  * ft_parse - Parse and validate .cub file
  *
- * Entry point for parsing. Checks argument count, file extension (.cub), and performs parsing
+ * Entry point for parsing. Checks arg count, extension (.cub), and parsing
  */
 int	ft_parse(int argc, char **argv, t_data *data)
 {

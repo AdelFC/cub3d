@@ -6,13 +6,13 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:57:09 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/09 17:26:25 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:14:17 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	has_player_moved(t_data *data)
+static int	ft_has_player_moved(t_data *data)
 {
 	static double	last_x = -1;
 	static double	last_y = -1;
@@ -37,7 +37,7 @@ static int	has_player_moved(t_data *data)
 int	ft_render_frame(t_data *data)
 {
 	move_player(&data->player, data);
-	if (has_player_moved(data))
+	if (ft_has_player_moved(data))
 	{
 		ft_render_3d_view(data);
 		ft_draw_minimap(data);

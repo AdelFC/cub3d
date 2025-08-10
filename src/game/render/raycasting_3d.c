@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 17:58:19 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 01:08:36 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:29:19 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,14 +71,11 @@ static int	ft_determine_wall_side(t_ray_calc *ray)
 static void	ft_calculate_hit_info(t_ray_calc *ray, t_ray_hit *hit,
 		t_data *data, double ray_angle)
 {
-	double	delta_x;
-	double	delta_y;
 	double	euclidean_distance;
 	double	angle_difference;
 
-	delta_x = ray->x - data->player.x;
-	delta_y = ray->y - data->player.y;
-	euclidean_distance = sqrt(delta_x * delta_x + delta_y * delta_y);
+	euclidean_distance = ft_dist_btw_points(data->player.x, data->player.y,
+			ray->x, ray->y);
 	angle_difference = ray_angle - data->player.angle;
 	hit->perp_dist = euclidean_distance * cos(angle_difference);
 	hit->distance = hit->perp_dist;
@@ -137,6 +134,7 @@ t_ray_hit	*ft_cast_all_rays(t_data *data)
 	t_ray_hit	*rays_array;
 	t_map_info	map_info;
 	t_cast_info	cast_params;
+	int			rs;
 
 	rays_array = malloc(sizeof(t_ray_hit) * WINDOW_WIDTH);
 	if (!rays_array)
@@ -145,13 +143,16 @@ t_ray_hit	*ft_cast_all_rays(t_data *data)
 	ft_get_map_dimensions(data->map, map_info.start, &map_info);
 	cast_params.fov = FOV_ANGLE;
 	cast_params.i = 0;
+	rs = 1;
 	while (cast_params.i < WINDOW_WIDTH)
 	{
 		cast_params.angle = data->player.angle - cast_params.fov / 2
 			+ (cast_params.fov * cast_params.i / WINDOW_WIDTH);
 		ft_cast_single_ray(data, cast_params.angle,
 			&rays_array[cast_params.i], &map_info);
-		cast_params.i++;
+		cast_params.i += rs;
+		if (rs > 1 && cast_params.i < WINDOW_WIDTH)
+			rays_array[cast_params.i - 1] = rays_array[cast_params.i - rs];
 	}
 	return (rays_array);
 }

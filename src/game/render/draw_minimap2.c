@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 16:35:51 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 01:06:00 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:14:06 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,17 +85,17 @@ void	ft_draw_player(t_data *data)
 	t_draw_pos	player;
 	t_draw_pos	dir[2];
 
-	ft_draw_fov_lines(data, MINIMAP_CENTER_X, MINIMAP_CENTER_Y);
+	ft_draw_fov_lines(data, MAP_CENTER_X, MAP_CENTER_Y);
 	player.size = MINIMAP_PLAYER_SIZE;
-	player.x = MINIMAP_CENTER_X - player.size / 2;
-	player.y = MINIMAP_CENTER_Y - player.size / 2;
+	player.x = MAP_CENTER_X - player.size / 2;
+	player.y = MAP_CENTER_Y - player.size / 2;
 	player.color = COLOR_PLAYER;
 	ft_draw_square(data, player);
-	dir[0].x = MINIMAP_CENTER_X;
-	dir[0].y = MINIMAP_CENTER_Y;
+	dir[0].x = MAP_CENTER_X;
+	dir[0].y = MAP_CENTER_Y;
 	dir[0].color = COLOR_PLAYER_DIR;
-	dir[1].x = MINIMAP_CENTER_X + (int)(cos(data->player.angle) * MINIMAP_PLAYER_DIR_LENGTH);
-	dir[1].y = MINIMAP_CENTER_Y + (int)(sin(data->player.angle) * MINIMAP_PLAYER_DIR_LENGTH);
+	dir[1].x = MAP_CENTER_X + (int)(cos(data->player.angle) * MAP_P_DIR_LEN);
+	dir[1].y = MAP_CENTER_Y + (int)(sin(data->player.angle) * MAP_P_DIR_LEN);
 	dir[1].color = COLOR_PLAYER_DIR;
 	ft_draw_line(data, dir[0], dir[1]);
 }

@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/09 17:51:03 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:29:17 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,10 @@
 # define MINIMAP_MARGIN 20
 # define MINIMAP_TILE_SIZE 10
 # define MINIMAP_VIEW_RANGE 10
-# define MINIMAP_CENTER_X 120
-# define MINIMAP_CENTER_Y 120
+# define MAP_CENTER_X 120
+# define MAP_CENTER_Y 120
 # define MINIMAP_FOV_LENGTH 30
-# define MINIMAP_PLAYER_DIR_LENGTH 20
+# define MAP_P_DIR_LEN 20
 # define MINIMAP_PLAYER_SIZE 8
 
 /* ===== MINIMAP COLORS ===== */
@@ -67,12 +67,12 @@
 # define PLAYER_SPEED 0.1
 # define ROTATION_SPEED 0.05
 # define COLLISION_MARGIN 0.2
-# define FOV_ANGLE (PI / 3)
+# define FOV_ANGLE 1.04719755
 # define RAYCAST_STEP 0.005
 # define MAX_RAYCAST_STEPS 5000
 
 /* ===== MATHS ===== */
-# define PI 3.14159265359
+# define PI 3.14159265
 
 /* ===== WALLS ===== */
 # define WALL_NORTH 0
@@ -333,7 +333,7 @@ void			ft_render_3d_view(t_data *data);
 
 /*draw_3d_utils.c*/
 void			ft_init_wall_info(t_wall_info *wall);
-void			ft_calculate_wall_dimensions(t_wall_info *wall, double distance);
+void			ft_calculate_wall_dimensions(t_wall_info *wall, double dist);
 void			ft_draw_textured_line(t_data *data, int x, t_wall_info *wall);
 
 /*raycasting.c*/
@@ -372,10 +372,8 @@ void			ft_clean_exit(t_data *data);
 
 /* render_helpers.c */
 double			ft_normalize_angle(double angle);
-double			ft_degrees_to_radians(double degrees);
-double			ft_radians_to_degrees(double radians);
 int				ft_clamp_int(int value, int min, int max);
-double			ft_distance_between_points(double x1, double y1, double x2, double y2);
+double			ft_dist_btw_points(double x1, double y1, double x2, double y2);
 
 /*===== UTILS =====*/
 

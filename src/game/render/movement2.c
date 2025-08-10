@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 16:34:22 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 01:08:16 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 02:29:18 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,5 @@ void	rotate_player(t_player *player)
 		player->angle += rotation_speed;
 	if (player->left_rotate)
 		player->angle -= rotation_speed;
-	if (player->angle > 2 * PI)
-		player->angle = 0;
-	if (player->angle < 0)
-		player->angle = 2 * PI;
+	player->angle = ft_normalize_angle(player->angle);
 }
