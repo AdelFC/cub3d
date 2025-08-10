@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 00:13:21 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/21 01:54:55 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 15:02:29 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,12 @@
 
 static int	ft_is_map_char(char c)
 {
-	return (c == '0' || c == '1'
+	if (c == '0' || c == '1'
 		|| c == 'N' || c == 'S'
 		|| c == 'E' || c == 'W'
-		|| c == ' ');
+		|| c == ' ')
+		return (SUCCESS);
+	return (ERROR);
 }
 
 int	ft_check_map_chars(char **map, int start)
@@ -31,7 +33,7 @@ int	ft_check_map_chars(char **map, int start)
 		j = 0;
 		while (map[i][j])
 		{
-			if (!ft_is_map_char(map[i][j]))
+			if (ft_is_map_char(map[i][j]) == ERROR)
 				return (ft_printf_error(ERR_INVALID_MAP_CHAR), ERROR);
 			j++;
 		}

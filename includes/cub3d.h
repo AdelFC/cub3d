@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 02:29:17 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 15:13:05 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,9 +94,10 @@
 # define ERR_OPEN_FILE_2ND "Error: params: Cannot open file (2nd pass)\n"
 # define ERR_ALLOC "Error: params: Memory allocation\n"
 # define ERR_EMPTY_LINE_MAP "Error: maps: Empty line in map\n"
-# define ERR_DUPLICATE_TEXTURE "Error: params: Duplicate texture\n"
-# define ERR_INVALID_COLOR_FORMAT "Error: params: Invalid color format\n"
-# define ERR_COLOR_OUT_OF_RANGE "Error: params: Color out of range\n"
+# define ERR_DUPLICATE_TEXTURE "Error: Duplicate texture definition"
+# define ERR_DUPLICATE_COLOR "Error: Duplicate color definition"
+# define ERR_INVALID_COLOR_FORMAT "Error: Invalid color format"
+# define ERR_COLOR_OUT_OF_RANGE "Error: Color value out of range (0-255)"
 # define ERR_INVALID_PARAM_LINE "Error: params: Invalid parameter line: %s\n"
 # define ERR_MISSING_PARAMS "Error: params: Missing parameters\n"
 # define ERR_MAP_NOT_CLOSED "Error: maps: Map is not closed\n"
@@ -183,6 +184,10 @@ int				ft_parse_map(t_data *data);
 
 /*parse_params.c*/
 int				ft_parse_params(t_data *data);
+int				ft_prefix(char *line, char *prefix);
+int				ft_parse_texture_line(char *line, char **dest);
+int				ft_parse_color_line(char *line, int *dest);
+int				ft_process_param_line(char **lines, int i, t_data *data);
 
 /*parse_init_player.c*/
 void			ft_init_player_position(t_data *data, char **lines, int start);
@@ -374,7 +379,5 @@ void			ft_clean_exit(t_data *data);
 double			ft_normalize_angle(double angle);
 int				ft_clamp_int(int value, int min, int max);
 double			ft_dist_btw_points(double x1, double y1, double x2, double y2);
-
-/*===== UTILS =====*/
 
 #endif
