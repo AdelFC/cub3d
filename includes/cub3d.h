@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:46:47 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/08/10 15:13:05 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/10 15:30:04 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,7 @@
 # define ERR_MISSING_PARAMS "Error: params: Missing parameters\n"
 # define ERR_MAP_NOT_CLOSED "Error: maps: Map is not closed\n"
 # define ERR_NO_SPAWN "Error: maps: No spawn point found\n"
+# define ERR_PLAYER_AT_BORDER "Error: maps: Player cannot be at map border\n"
 # define ERR_ALLOC_MAP "Error: maps: Memory allocation\n"
 # define ERR_INVALID_PLAYER_COUNT "Error: maps: Invalid number of players\n"
 # define ERR_INVALID_MAP_CHAR "Error: maps: Invalid character in map\n"

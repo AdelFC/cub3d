@@ -6,7 +6,7 @@
 /*   By: afodil-c <afodil-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 23:45:38 by afodil-c          #+#    #+#             */
-/*   Updated: 2025/07/26 00:46:21 by afodil-c         ###   ########.fr       */
+/*   Updated: 2025/08/11 11:52:23 by afodil-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,10 @@ int	main(int argc, char **argv)
 
 	data = (t_data){0};
 	if (ft_parse(argc, argv, &data) == ERROR)
+	{
+		ft_clean_exit(&data);
 		return (ERROR);
+	}
 	if (ft_init_mlx(&data) == ERROR)
 	{
 		ft_clean_exit(&data);
