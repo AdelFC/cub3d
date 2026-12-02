@@ -86,8 +86,7 @@
 
 /*===== ERRORS =====*/
 
-# define ERR_ARG_COUNT "Error: params: Wrong number of argument\nERR_ARG_USAGE"
-# define ERR_ARG_USAGE "Usage: ./cub3d <mapfile.cub>\n"
+# define ERR_ARG_COUNT "Error: params: Usage: ./cub3D <mapfile.cub>\n"
 # define ERR_EXTENSION "Error: params: File must have .cub extension\n"
 # define ERR_OPEN_FILE "Error: params: Cannot open file\n"
 # define ERR_EMPTY_FILE "Error: params: File is empty\n"
