@@ -1,0 +1,10 @@
+# Build output
+cub3D
+obj/
+*.o
+*.a
+
+# MiniLibX generated files
+lib/mlx_lib/Makefile.gen
+lib/mlx_lib/test/Makefile.gen
+lib/mlx_lib/test/mlx-test
